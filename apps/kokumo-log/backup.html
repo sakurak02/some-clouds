@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="こくもログのバックアップファイルの保存・確認方法と、復元時の注意事項。">
+<title>バックアップと復元の注意事項 | Backup and restore notes — kokumo log</title>
+<link rel="icon" href="../../assets/cloud.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site-language.css">
+<link rel="stylesheet" href="../../assets/site-footer.css">
+<script src="../../assets/site-language.js" defer></script>
+<script src="backup-navigation.js" defer></script>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:#222}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+.page{min-height:100dvh;padding:38px 50px 30px;display:flex;flex-direction:column}
+.top,.top-nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand,.back{font-family:Georgia,"Times New Roman",serif;text-decoration:none;white-space:nowrap}
+.brand{font-size:18px;letter-spacing:.07em}
+.back{font-size:12px;color:#666}
+.content{width:min(720px,100%);margin:86px auto 100px;font-size:15px;line-height:1.95}
+h1,h2,h3{line-height:1.5;font-weight:500;letter-spacing:.03em}
+h1{margin:0 0 24px;font-size:clamp(30px,4vw,42px)}
+.guide-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);column-gap:36px}
+.guide-hero h1,.guide-intro{grid-column:1}
+.guide-art{grid-column:2;grid-row:1/3;align-self:center;display:block;width:100%;height:auto}
+h2{margin:0 0 18px;font-size:22px}
+h3{margin:24px 0 8px;font-size:16px}
+p{margin:0 0 12px}
+.launch{display:inline-block;margin:12px 0 0;padding:9px 16px;border:1px solid #aaa;border-radius:3px}
+.launch:hover,.launch:focus-visible{background:#f5f5f5}
+.guide-section{margin-top:36px;padding-top:26px;border-top:1px solid #dadada}
+ol{margin:0 0 16px;padding-left:1.5em}
+li+li{margin-top:6px}
+.footer{margin-top:auto;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.06em}
+@media(max-width:700px){
+  .page{padding:28px 22px 22px}
+  .brand{font-size:16px}
+  .top,.top-nav{gap:10px}
+  .top{flex-wrap:wrap}
+  .content{margin:58px auto 72px;font-size:14px}
+  .guide-hero{display:block}
+  .guide-art{width:min(156px,100%);margin:0 auto 18px}
+  .guide-section{margin-top:28px;padding-top:22px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../../">some clouds</a>
+    <div class="top-nav">
+      <div class="language-switch" role="group" aria-label="言語 / Language">
+        <button type="button" data-language-button="ja" aria-pressed="true">日本語</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language-button="en" aria-pressed="false">English</button>
+      </div>
+      <a class="back" href="./">kokumo log</a>
+    </div>
+  </header>
+  <main class="content">
+    <article data-language="ja">
+      <h1 id="backup-ja">バックアップと復元の注意事項</h1>
+      <p>大切な記録を守るため、びん画面の「バックアップ・復元」からJSONファイルを書き出し、保存されたことを確認してください。</p>
+      <section class="guide-section">
+        <h2>iPhone・iPadの場合</h2>
+        <ol>
+          <li>「バックアップを書き出す」を押します。</li>
+          <li>JSONファイルが表示されたら「その他…」を押します。</li>
+          <li>「ファイルに保存」を選択します。</li>
+          <li>iCloud Driveの「ダウンロード」など、わかりやすい場所に保存します。</li>
+          <li>「ファイル」アプリを開き、保存されたJSONファイルを確認します。</li>
+        </ol>
+      </section>
+      <section class="guide-section">
+        <h2>Androidの場合</h2>
+        <ol>
+          <li>「バックアップを書き出す」を押します。</li>
+          <li>「Files」や「マイファイル」などのファイル管理アプリを開きます。</li>
+          <li>「ダウンロード」フォルダを開きます。</li>
+          <li>保存されたJSONファイルを確認します。</li>
+        </ol>
+      </section>
+      <section class="guide-section">
+        <h2>注意事項</h2>
+        <ul>
+          <li>端末やブラウザーによって操作や保存先が異なる場合があります。</li>
+          <li>バックアップファイルは大切に保管してください。</li>
+          <li>記録は利用しているブラウザやアプリの保存領域に保存され、別の端末やブラウザとの自動同期はありません。</li>
+          <li>ブラウザ版からホーム画面版へ切り替えるときや、機種変更をするときは、記録が自動的に引き継がれるとは限りません。</li>
+          <li>切り替える前にバックアップファイルを書き出し、必要に応じて新しい環境で復元してください。</li>
+          <li>復元すると、復元先にある現在の記録はバックアップファイル内の記録にすべて置き換わります。復元前にファイルの内容をご確認ください。</li>
+        </ul>
+      </section>
+      <p><a href="./#record-storage-ja">こくもログの「記録の保存について」に戻る</a></p>
+    </article>
+    <article data-language="en" hidden>
+      <h1 id="backup-en">Backup and restore notes</h1>
+      <p>To protect your entries, use “Backup and restore” on the jar screen to export a JSON file, then check that it has been saved.</p>
+      <section class="guide-section">
+        <h2>On iPhone or iPad</h2>
+        <ol>
+          <li>Tap “Download a backup”.</li>
+          <li>When the JSON file appears, tap “More…”.</li>
+          <li>Select “Save to Files”.</li>
+          <li>Save the file somewhere you can easily find, such as “Downloads” in iCloud Drive.</li>
+          <li>Open the “Files” app and check that the JSON file has been saved.</li>
+        </ol>
+      </section>
+      <section class="guide-section">
+        <h2>On Android</h2>
+        <ol>
+          <li>Tap “Download a backup”.</li>
+          <li>Open a file manager app, such as “Files” or “My Files”.</li>
+          <li>Open the “Downloads” folder.</li>
+          <li>Check that the JSON file has been saved.</li>
+        </ol>
+      </section>
+      <section class="guide-section">
+        <h2>Notes</h2>
+        <ul>
+          <li>The steps and save location may vary depending on your device or browser.</li>
+          <li>Keep your backup file in a safe place.</li>
+          <li>Your entries are stored in the browser or app you use. They don’t sync automatically to other devices or browsers.</li>
+          <li>Your entries may not carry over automatically when you switch from the browser to the Home Screen version or move to a new phone.</li>
+          <li>Before switching, export a backup file. Restore it in the new browser or app if needed.</li>
+          <li>Restoring a backup replaces all current entries in the browser or app you’re restoring to with the entries from the backup file. Check the file’s contents before restoring it.</li>
+        </ul>
+      </section>
+      <p><a href="./#record-storage-en">Back to “How entries are stored” in the kokumo log guide</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <span class="footer-tagline">クーモとこくもと、ときどきくもくもここくも</span>
+    <div class="footer-credit"><span class="footer-name">sakurak02</span><span class="footer-project">a project by K企画</span></div>
+  </footer>
+</div>
+</body>
+</html>
