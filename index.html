@@ -108,6 +108,7 @@ h1{margin:0;font-size:clamp(28px,3.2vw,42px);font-weight:400;letter-spacing:.055
   .cursor{display:none}
 }
 </style>
+<link rel="stylesheet" href="./assets/support/ofuse-support.css">
 </head>
 <body>
 <main class="sky">
@@ -155,6 +156,13 @@ h1{margin:0;font-size:clamp(28px,3.2vw,42px);font-weight:400;letter-spacing:.055
       <span class="label">Apps</span><span class="jp" data-language="ja">小さなアプリ・ゲーム</span><span class="jp" data-language="en" hidden>Little apps and games</span>
     </a>
   </div>
+  <section class="ofuse-support" aria-label="こくもたちを応援する" lang="ja">
+    <img class="ofuse-support__banner" src="./assets/support/ofuse-banner.webp" alt="some clouds こくもたちを応援。世界のノイズから、ちょっとだけ離れて。100円から応援できます" width="1731" height="909" loading="lazy" decoding="async">
+    <div class="ofuse-support__action">
+    <a class="ofuse-support__button" data-ofuse-widget-button href="https://ofuse.me/o?uid=238640" data-ofuse-id="238640" data-ofuse-color="pink" data-ofuse-text="こくもたちを応援する" target="_blank" rel="noopener noreferrer">こくもたちを応援する</a>
+    </div>
+    <p class="ofuse-support__note">会員登録不要・スタンプだけでもOK！<br>Apple Pay・Google Pay対応<br>もちろん、応援なしでもお楽しみいただけます。</p>
+  </section>
   <footer class="footer">
     <div class="footer-links"><span class="footer-tagline">クーモとこくもと、ときどきくもくもここくも</span><a class="footer-meet" href="./characters/">meet the clouds ↗</a><a class="footer-social" href="https://x.com/kokumo_cloud">kokumo X (Japanese) ↗</a></div>
     <div class="footer-credit"><span class="footer-name">sakurak02</span><span class="footer-project">a project by K企画</span></div>
@@ -164,5 +172,6 @@ h1{margin:0;font-size:clamp(28px,3.2vw,42px);font-weight:400;letter-spacing:.055
 <script>
 const c=document.querySelector('.cursor');window.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
 </script>
+<script async src="https://ofuse.me/assets/platform/widget.js" charset="utf-8"></script>
 </body>
 </html>
