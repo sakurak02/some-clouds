@@ -929,6 +929,7 @@ function renderSitemap(developmentEntries = [], readingEntries = []) {
     `${siteUrl}about/`,
     `${siteUrl}apps/`,
     `${siteUrl}apps/kokumo-log/`,
+    `${siteUrl}kokumo/`,
     `${siteUrl}shop/`,
     `${siteUrl}characters/`,
     `${siteUrl}development/`,
