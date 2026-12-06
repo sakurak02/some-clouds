@@ -9,8 +9,6 @@ const timelineDirectory = path.join(developmentDirectory, "timeline");
 const journalDirectory = path.join(developmentDirectory, "journal");
 const developmentIndexFile = path.join(developmentDirectory, "index.html");
 const journalIndexFile = path.join(journalDirectory, "index.html");
-const sitemapFile = path.join(projectRoot, "sitemap.xml");
-const siteUrl = "https://sakurak02.github.io/some-clouds/";
 const timelineFilePattern = /^t(\d{4})(\d{2})(\d{2})\.md$/;
 const developmentFilePattern = /^d(\d{4})(\d{2})(\d{2})\.md$/;
 const yamlFrontMatterPattern = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
@@ -96,11 +94,12 @@ function renderImageBlock(image, className) {
   return `<figure class="${className}"><img src="${safeLinkUrl(image.url)}" alt="${escapeHtml(image.alt)}" loading="lazy"${width}></figure>`;
 }
 
-function renderMarkdown(markdown, assetBase = "", { headings = false } = {}) {
+function renderMarkdown(markdown, assetBase = "", { headings = false, normalizeHeadings = false } = {}) {
   const headingPattern = /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/;
   const lines = normalize(markdown).split("\n");
   const blocks = [];
   let index = 0;
+  let previousHeading = 1;
 
   while (index < lines.length) {
     const line = lines[index];
@@ -118,9 +117,12 @@ function renderMarkdown(markdown, assetBase = "", { headings = false } = {}) {
     const heading = headings && line.match(headingPattern);
     if (heading) {
       // Keep the page title as h1 and nest Timeline headings beneath it.
-      const level = Math.min(heading[1].length + 1, 6);
+      const sourceLevel = Math.min(heading[1].length + 1, 6);
+      const level = normalizeHeadings ? Math.min(sourceLevel, previousHeading + 1) : sourceLevel;
+      previousHeading = level;
+      const appearance = level !== sourceLevel ? ` class="source-h${sourceLevel}"` : "";
       const text = heading[2].replace(/[ \t]+#+$/, "").trim();
-      blocks.push(`<h${level}>${renderInline(text)}</h${level}>`);
+      blocks.push(`<h${level}${appearance}>${renderInline(text)}</h${level}>`);
       index += 1;
       continue;
     }
@@ -513,7 +515,7 @@ function renderTimelineDay(entry) {
   return `<details class="day" data-categories="${entry.categories.join(" ")}">
   <summary><span class="day-heading"><time datetime="${entry.date}">${entry.displayDate}</time>${categoryLabel}</span></summary>
   <div class="day-content">
-    ${renderMarkdown(entry.body, assetBase, { headings: true })}
+    ${renderMarkdown(entry.body, assetBase, { headings: true, normalizeHeadings: true })}
   </div>
 </details>`;
 }
@@ -641,6 +643,7 @@ ${categoryFilterStyles}
 .day-content :is(h2,h3,h4,h5,h6){margin:24px 0 14px;max-width:720px;font-family:inherit;font-weight:500;line-height:1.7;letter-spacing:inherit}
 .day-content :is(h2,h3,h4,h5,h6):first-child{margin-top:0}
 .day-content h2{font-size:18px}.day-content h3{font-size:16px}.day-content h4{font-size:14px}.day-content h5,.day-content h6{font-size:13px}
+.day-content .source-h3{font-size:16px}.day-content .source-h4{font-size:14px}.day-content .source-h5,.day-content .source-h6{font-size:13px}
 .day-content p{margin:0 0 14px;max-width:720px}.day-content p:last-child{margin-bottom:0}
 .day-content ul{margin:0;padding-left:1.25em}.day-content li+li{margin-top:7px}
 .day-content hr{width:36px;height:1px;margin:25px 0;border:0;background:#d3d3d3}
@@ -923,28 +926,6 @@ ${categoryStyles}
 `;
 }
 
-function renderSitemap(developmentEntries = [], readingEntries = []) {
-  const urls = [
-    siteUrl,
-    `${siteUrl}about/`,
-    `${siteUrl}apps/`,
-    `${siteUrl}apps/kokumo-log/`,
-    `${siteUrl}kokumo/`,
-    `${siteUrl}shop/`,
-    `${siteUrl}characters/`,
-    `${siteUrl}development/`,
-    `${siteUrl}development/journal/`,
-    ...developmentEntries.map((entry) => `${siteUrl}development/journal/${entry.year}/${entry.slug}.html`),
-    `${siteUrl}reading/`,
-    ...readingEntries.map((entry) => `${siteUrl}reading/notes/${entry.slug}.html`),
-  ];
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}
-</urlset>
-`;
-}
-
 async function buildDevelopment() {
   const [timelineEntries, developmentEntries] = await Promise.all([
     loadCollection(timelineDirectory, parseTimeline),
@@ -960,11 +941,9 @@ async function buildDevelopment() {
     const articleHtmlFile = path.join(articleYearDirectory, `${entry.slug}.html`);
     await writeFile(articleHtmlFile, renderDevelopmentArticlePage(entry), "utf8");
   }
-  await writeFile(sitemapFile, renderSitemap(developmentEntries), "utf8");
 
   console.log(`Generated development/index.html from ${timelineEntries.length} timeline file(s).`);
   console.log(`Generated development/journal/index.html and ${developmentEntries.length} article page(s).`);
-  console.log("Generated sitemap.xml.");
   return developmentEntries;
 }
 
@@ -976,7 +955,6 @@ export {
   renderDevelopmentArticlePage,
   renderDevelopmentJournalPage,
   renderMarkdown,
-  renderSitemap,
   renderTimelinePage,
   escapeHtml,
   renderFooter,
@@ -984,7 +962,7 @@ export {
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptFile) {
-  buildDevelopment().catch((error) => {
+  import("./build.mjs").catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
   });

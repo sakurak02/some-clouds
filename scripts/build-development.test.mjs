@@ -8,7 +8,6 @@ import {
   renderDevelopmentArticlePage,
   renderDevelopmentJournalPage,
   renderMarkdown,
-  renderSitemap,
   renderTimelinePage,
 } from "./build-development.mjs";
 
@@ -29,11 +28,11 @@ test("Timeline headings escape HTML and preserve ordinary hash text", () => {
 test("October Timeline headings render while lists, emphasis and paragraphs remain", async () => {
   for (const [day, expectedFragments] of [
     ["15", [
-      "<h4>今日の成果</h4>",
+      '<h2 class="source-h4">今日の成果</h2>',
       "<ul><li>くもくもが増えていく空の配置を決定した。</li></ul>",
     ]],
     ["16", [
-      "<h4>今日の成果</h4>",
+      '<h2 class="source-h4">今日の成果</h2>',
       "<ul><li>ブラウザを再起動しても記録が保持されることを確認できた。</li></ul>",
     ]],
     ["20", [
@@ -41,7 +40,7 @@ test("October Timeline headings render while lists, emphasis and paragraphs rema
       "<p>AIと一緒に制作した高校数学『積分大全』を、BOOTHで販売開始。</p>",
     ]],
     ["26", [
-      "<h4>こくもログの仕上げと、これからの5年間</h4>",
+      '<h2 class="source-h4">こくもログの仕上げと、これからの5年間</h2>',
       "<p>今日は、こくもログの公開前修正を進めた。</p>",
     ]],
   ]) {
@@ -264,10 +263,6 @@ test("Development journal uses the former Fragments atmosphere and newest-first 
   assert.doesNotMatch(page, /<footer[^>]*>[\s\S]*?<a [\s\S]*?<\/footer>/);
   assert.match(page, /<div class="footer-credit">/);
 
-  const sitemap = renderSitemap([newer]);
-  assert.match(sitemap, /some-clouds\/shop\//);
-  assert.match(sitemap, /development\/journal\/2026\/d20261015\.html/);
-  assert.doesNotMatch(sitemap, /\/notes\//);
 });
 
 test("Development journal rejects mismatched filenames and month folders", () => {

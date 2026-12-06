@@ -4,7 +4,6 @@ import { access, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from "node:fs
 import os from "node:os";
 import path from "node:path";
 import { buildReading, parseReadingBook, renderReadingBook, renderReadingIndex } from "./build-reading.mjs";
-import { renderSitemap } from "./build-development.mjs";
 
 const fixture = await readFile(new URL("./fixtures/reading/r0001.md", import.meta.url), "utf8");
 
@@ -36,9 +35,6 @@ test("Reading bookshelf uses registration number rather than reading dates or in
   assert.match(html, /読書中/);
   assert.match(html, /読了/);
   assert.match(renderReadingIndex([]), /本はまだ登録されていません。/);
-  const sitemap = renderSitemap([], [book]);
-  assert.match(sitemap, /some-clouds\/reading\/<\/loc>/);
-  assert.match(sitemap, /reading\/notes\/r0001\.html/);
 });
 
 test("Reading book renders all metadata and bullet notes using existing Markdown rendering", () => {

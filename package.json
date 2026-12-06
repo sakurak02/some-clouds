@@ -5,6 +5,7 @@
     "build": "node scripts/build.mjs",
     "build:development": "node scripts/build-development.mjs",
     "build:reading": "node scripts/build-reading.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "check:seo": "node scripts/check-seo.mjs"
   }
 }

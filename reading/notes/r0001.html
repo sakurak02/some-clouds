@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../assets/cloud.svg" type="image/svg+xml">
+<style>
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:#222}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif}
+a{color:inherit}
+.page{min-height:100dvh;padding:38px 50px 30px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:.07em;text-decoration:none}
+.content{width:min(1040px,100%);margin:86px auto 100px}
+h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4vw,48px);font-weight:400;letter-spacing:.03em}
+.section-name{margin:34px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:15px;letter-spacing:.08em}
+.tagline{margin:8px 0 0;font-size:12px;color:#777;letter-spacing:.05em}
+.archive{margin-top:66px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.year{border-top:1px solid #dadada}
+.year:last-child{border-bottom:1px solid #dadada}
+.year>summary{display:flex;align-items:center;justify-content:space-between;padding:19px 2px;font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:.06em}
+.year>summary::after,.month>summary::after,.day>summary::after{content:"＋";font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:400;color:#777}
+.year[open]>summary::after,.month[open]>summary::after,.day[open]>summary::after{content:"−"}
+.months{padding:0 0 18px 28px}
+.month{border-top:1px solid #ededed}
+.month>summary{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;font-size:13px;letter-spacing:.07em;color:#555}
+.month>summary::after{font-size:11px}
+.days{padding:0 0 14px 20px}
+.day{border-top:1px solid #ededed}
+.day>summary{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;font-family:Georgia,"Times New Roman",serif;font-size:14px;letter-spacing:.07em}
+.day>summary::after{font-size:11px}
+.content-image{margin:18px 0}
+.content-image img{display:block;max-width:100%;height:auto}
+.empty{margin:0;color:#888;font-size:12px}
+.footer{margin-top:auto;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.06em}
+@media(max-width:700px){
+  .page{padding:28px 22px 22px}
+  .brand{font-size:16px}
+  .content{margin:58px auto 72px}
+  .section-name{margin-top:26px}
+  .archive{margin-top:48px}
+  .months{padding-left:14px}
+  .days{padding-left:12px}
+}
+
+.content{width:min(720px,100%)}
+.back{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.05em;text-decoration:none;color:#666}
+.bookshelf{margin:48px 0 0;padding:0;list-style:none;border-bottom:1px solid #dadada}
+.shelf-book{border-top:1px solid #dadada}
+.shelf-link{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:24px 2px;text-decoration:none}
+.shelf-info{min-width:0;overflow-wrap:anywhere}
+.shelf-title{display:block;font-size:16px;line-height:1.8;font-weight:400}
+.shelf-author{display:block;margin-top:6px;font-size:12px;color:#777;line-height:1.8}
+.reading-status{flex-shrink:0;color:#777;font-size:11px;letter-spacing:.05em;white-space:nowrap}
+.shelf-link:hover .shelf-title,.shelf-link:focus-visible .shelf-title{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa}
+.reading-empty{margin:48px 0 0;padding:24px 2px;border-top:1px solid #dadada;border-bottom:1px solid #dadada;font-size:13px;line-height:1.9;color:#777}
+.book-heading{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif;font-size:clamp(27px,4vw,38px);line-height:1.55;overflow-wrap:anywhere}
+.book-author{margin:14px 0 0;color:#777;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.book-metadata{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 24px;margin:30px 0 0;padding:28px 0;border-top:1px solid #dadada;border-bottom:1px solid #dadada;font-size:13px;line-height:1.8}
+.book-metadata dt{color:#777}.book-metadata dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.reading-notes{margin-top:42px;font-size:14px;line-height:2;letter-spacing:.025em;overflow-wrap:anywhere}
+.reading-notes h2{margin:0 0 28px;font-size:20px;font-weight:400}
+.page-notes{margin-top:30px}.page-notes h3{margin:0 0 12px;color:#777;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:400;letter-spacing:.06em}
+.page-notes ul{margin:0;padding-left:1.4em}.page-notes li+li{margin-top:10px}.page-notes p{margin:0}.page-notes a{text-underline-offset:3px}
+.notes-empty{color:#777;font-size:13px}
+@media(max-width:700px){
+  .bookshelf,.reading-empty{margin-top:36px}
+  .shelf-link{gap:16px;padding:20px 2px}.shelf-title{font-size:15px}
+  .book-metadata{grid-template-columns:86px minmax(0,1fr);gap:10px 14px;font-size:12px;padding:23px 0}
+  .reading-notes{margin-top:34px;font-size:13px;line-height:1.95}
+}
+</style>
+<link rel="stylesheet" href="../../assets/site-footer.css">
+<!-- seo:start -->
+<title>自由からの逃走｜読書ノート — some clouds</title>
+<meta name="description" content="エーリッヒ・フロム『自由からの逃走』の読書ノート。2026-10-20に読み始めた本の、ページごとの気づきや学びを記録しています。">
+<link rel="canonical" href="https://sakurak02.github.io/some-clouds/reading/notes/r0001.html">
+<meta property="og:title" content="自由からの逃走｜読書ノート — some clouds">
+<meta property="og:description" content="エーリッヒ・フロム『自由からの逃走』の読書ノート。2026-10-20に読み始めた本の、ページごとの気づきや学びを記録しています。">
+<meta property="og:url" content="https://sakurak02.github.io/some-clouds/reading/notes/r0001.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="some clouds">
+<meta property="og:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自由からの逃走｜読書ノート — some clouds">
+<meta name="twitter:description" content="エーリッヒ・フロム『自由からの逃走』の読書ノート。2026-10-20に読み始めた本の、ページごとの気づきや学びを記録しています。">
+<meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"WebPage","@id":"https://sakurak02.github.io/some-clouds/reading/notes/r0001.html#webpage","url":"https://sakurak02.github.io/some-clouds/reading/notes/r0001.html","name":"自由からの逃走｜読書ノート — some clouds","description":"エーリッヒ・フロム『自由からの逃走』の読書ノート。2026-10-20に読み始めた本の、ページごとの気づきや学びを記録しています。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="page">
+  <header class="top"><a class="brand" href="../../">some clouds</a><a class="back" href="../">← Reading</a></header>
+  <main class="content">
+    <article>
+    <h1 class="book-heading">自由からの逃走</h1>
+    <p class="book-author">エーリッヒ・フロム</p>
+    <dl class="book-metadata">
+      <dt>通し番号</dt><dd>0001</dd>
+      <dt>総ページ数</dt><dd>303ページ</dd>
+      <dt>読書開始日</dt><dd><time datetime="2026-10-20">2026.10.20</time></dd>
+      <dt>読書終了日</dt><dd></dd>
+      <dt>読書状態</dt><dd>読書中</dd>
+    </dl>
+    <section class="reading-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">読書メモ</h2>
+      <p class="notes-empty">読書メモはまだありません。</p>
+    </section>
+  </article>
+  </main>
+  <footer class="footer"><span class="footer-tagline">クーモとこくもと、ときどきくもくもここくも</span><div class="footer-credit"><span class="footer-name">sakurak02</span><span class="footer-project">a project by K企画</span></div></footer>
+</div>
+</body>
+</html>

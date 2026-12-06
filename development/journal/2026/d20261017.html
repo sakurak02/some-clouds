@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../../assets/cloud.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:#202020}
+body{font-family:Georgia,"Times New Roman",serif}
+.page{min-height:100dvh;padding:38px 50px 30px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{color:#202020;font-size:18px;letter-spacing:.07em;text-decoration:none}
+.back{color:#666;font-size:12px;letter-spacing:.05em;text-decoration:none}
+.content{width:min(720px,100%);margin:84px auto 110px}
+.article-header{padding-bottom:28px;border-bottom:1px solid #dadada}
+h1{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif;font-size:clamp(27px,4vw,38px);font-weight:500;line-height:1.55;letter-spacing:.02em}
+.date{display:block;margin-top:14px;color:#777;font-size:11px;letter-spacing:.08em}
+.article-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px}
+.article-meta .date{margin-top:0}
+.development-categories{color:#999;font-family:"Noto Sans JP",sans-serif;font-size:9px;font-weight:400;letter-spacing:.1em}
+.article-body{padding-top:34px;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif;font-size:14px;line-height:2;letter-spacing:.025em;overflow-wrap:anywhere}
+.article-body h2,.article-body h3,.article-body h4{margin:42px 0 16px;font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.6}
+.article-body h2{font-size:22px}.article-body h3{font-size:18px}.article-body h4{font-size:16px}
+.article-body p{margin:0 0 22px}
+.article-body ul{margin:0 0 22px;padding-left:1.4em}
+.article-body li+li{margin-top:6px}
+.article-body hr{width:38px;height:1px;margin:38px 0;border:0;background:#d3d3d3}
+.article-body a{color:inherit;text-underline-offset:3px}
+.article-image{margin:30px 0}
+.article-image img{display:block;max-width:100%;height:auto;margin:auto}
+.footer{margin-top:auto;text-align:center;font-size:10px;letter-spacing:.06em;color:#666}
+@media(max-width:700px){
+  .page{padding:28px 22px 22px}
+  .brand{font-size:16px}
+  .content{margin:58px auto 76px}
+  .article-header{padding-bottom:23px}
+  .article-body{padding-top:27px;font-size:13px;line-height:1.95}
+  .article-body h2,.article-body h3,.article-body h4{margin-top:34px}
+}
+</style>
+<link rel="stylesheet" href="../../../assets/site-footer.css">
+<!-- seo:start -->
+<title>こくもたちのデビュー｜2026-10-17の開発日記 — some clouds</title>
+<meta name="description" content="2026-10-17の開発日記「こくもたちのデビュー」。今日、こくもたちが商品になった。 これまで自分のスマホやパソコンで使っていた壁紙を、5枚セットにしてBOOTHに並べた。 スマホ用3枚、PC用2枚。価格は300円。 画像のサイズを整え、実際の端末で表示を確認し、何度も位置を調整した。商品紹介画像を作り、説明文を書き、販売ページを公開した。 some">
+<link rel="canonical" href="https://sakurak02.github.io/some-clouds/development/journal/2026/d20261017.html">
+<meta property="og:title" content="こくもたちのデビュー｜2026-10-17の開発日記 — some clouds">
+<meta property="og:description" content="2026-10-17の開発日記「こくもたちのデビュー」。今日、こくもたちが商品になった。 これまで自分のスマホやパソコンで使っていた壁紙を、5枚セットにしてBOOTHに並べた。 スマホ用3枚、PC用2枚。価格は300円。 画像のサイズを整え、実際の端末で表示を確認し、何度も位置を調整した。商品紹介画像を作り、説明文を書き、販売ページを公開した。 some">
+<meta property="og:url" content="https://sakurak02.github.io/some-clouds/development/journal/2026/d20261017.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="some clouds">
+<meta property="og:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="こくもたちのデビュー｜2026-10-17の開発日記 — some clouds">
+<meta name="twitter:description" content="2026-10-17の開発日記「こくもたちのデビュー」。今日、こくもたちが商品になった。 これまで自分のスマホやパソコンで使っていた壁紙を、5枚セットにしてBOOTHに並べた。 スマホ用3枚、PC用2枚。価格は300円。 画像のサイズを整え、実際の端末で表示を確認し、何度も位置を調整した。商品紹介画像を作り、説明文を書き、販売ページを公開した。 some">
+<meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"WebPage","@id":"https://sakurak02.github.io/some-clouds/development/journal/2026/d20261017.html#webpage","url":"https://sakurak02.github.io/some-clouds/development/journal/2026/d20261017.html","name":"こくもたちのデビュー｜2026-10-17の開発日記 — some clouds","description":"2026-10-17の開発日記「こくもたちのデビュー」。今日、こくもたちが商品になった。 これまで自分のスマホやパソコンで使っていた壁紙を、5枚セットにしてBOOTHに並べた。 スマホ用3枚、PC用2枚。価格は300円。 画像のサイズを整え、実際の端末で表示を確認し、何度も位置を調整した。商品紹介画像を作り、説明文を書き、販売ページを公開した。 some","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="page">
+  <header class="top"><a class="brand" href="../../../">some clouds</a><a class="back" href="../">← 開発日記</a></header>
+  <main class="content">
+    <article>
+      <header class="article-header">
+        <h1>こくもたちのデビュー</h1>
+        <div class="article-meta"><time class="date" datetime="2026-10-17">2026.10.17</time><span class="development-categories">WORK</span></div>
+      </header>
+      <div class="article-body">
+        <p>今日、こくもたちが商品になった。</p>
+<p>これまで自分のスマホやパソコンで使っていた壁紙を、5枚セットにしてBOOTHに並べた。</p>
+<p>スマホ用3枚、PC用2枚。価格は300円。</p>
+<p>画像のサイズを整え、実際の端末で表示を確認し、何度も位置を調整した。商品紹介画像を作り、説明文を書き、販売ページを公開した。</p>
+<p>some cloudsにもShopを作った。</p>
+<p>ShopにはBooksとWorks、2つの棚を用意した。Booksはまだ空っぽ。Worksには、こくもたちの壁紙がひとつ並んでいる。</p>
+<p>公開したとき、やっと思いが形になったと思った。</p>
+<p>私にとって「形になる」というのは、単に作品が完成することではない。</p>
+<p>値段がついて、誰かが買える商品になること。</p>
+<p>こくもたちは、これまでもサイトやSNSの中にいた。でも、今日初めて商品としてデビューしたような気がする。</p>
+<p>売れるかどうかは、まだわからない。</p>
+<p>でも、売れたから商品になるのではない。</p>
+<p>自分で作ったものに値段をつけて、世の中に並べる。</p>
+<p>ずっとやってみたかったことが、今日ひとつ実現した。</p>
+<p>これから何を作るかは、まだ決まっていない。</p>
+<p>本かもしれないし、ポストカードかもしれない。ステッカーかもしれない。</p>
+<p>思いついたものを作って、完成したら棚に並べていこうと思う。</p>
+<p>今日は、その最初の日。</p>
+<p>こくもたち、デビューおめでとう。</p>
+<hr>
+<p>商品：こくもと暮らす壁紙セット｜kokumo wallpapers<br>販売先：<a href="https://kikakuk.booth.pm/items/9002377">https://kikakuk.booth.pm/items/9002377</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="footer"><span class="footer-tagline">クーモとこくもと、ときどきくもくもここくも</span><div class="footer-credit"><span class="footer-name">sakurak02</span><span class="footer-project">a project by K企画</span></div></footer>
+</div>
+</body>
+</html>

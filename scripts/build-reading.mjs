@@ -226,7 +226,7 @@ export async function buildReading(root = projectRoot) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptFile) {
-  buildReading().catch((error) => {
+  import("./build.mjs").catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
   });

@@ -12,8 +12,6 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="日々の短い開発メモ。">
-<title>Development — some clouds</title>
 <link rel="icon" href="../assets/cloud.svg" type="image/svg+xml">
 <style>
 
@@ -68,7 +66,7 @@ details>summary::-webkit-details-marker{display:none}
 .timeline-kuumo-description{margin:0;color:#777;font-size:10px;line-height:1.8;letter-spacing:.04em}
 .timeline-kuumo{display:block;flex:0 0 auto;width:230px;height:auto;pointer-events:none;user-select:none}
 .day-heading{display:flex;align-items:baseline;gap:12px}
-.day-categories{color:#999;font-family:"Noto Sans JP",sans-serif;font-size:9px;font-weight:400;letter-spacing:.1em}
+.development-categories{color:#999;font-family:"Noto Sans JP",sans-serif;font-size:9px;font-weight:400;letter-spacing:.1em}
 .tagline p{margin:0}.tagline p+p{margin-top:5px}
 .category-tabs{display:flex;align-items:center;gap:6px;margin-top:66px}
 .category-tab{min-height:30px;padding:4px 11px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#888;font-family:"Noto Sans JP",sans-serif;font-size:10px;letter-spacing:.08em;cursor:pointer}
@@ -78,6 +76,10 @@ details>summary::-webkit-details-marker{display:none}
 .filter-empty{margin:18px 0 0;color:#888;font-size:12px}
 [hidden]{display:none!important}
 .day-content{padding:22px 14px 30px;font-size:13px;line-height:1.95;letter-spacing:.02em;overflow-wrap:anywhere}
+.day-content :is(h2,h3,h4,h5,h6){margin:24px 0 14px;max-width:720px;font-family:inherit;font-weight:500;line-height:1.7;letter-spacing:inherit}
+.day-content :is(h2,h3,h4,h5,h6):first-child{margin-top:0}
+.day-content h2{font-size:18px}.day-content h3{font-size:16px}.day-content h4{font-size:14px}.day-content h5,.day-content h6{font-size:13px}
+.day-content .source-h3{font-size:16px}.day-content .source-h4{font-size:14px}.day-content .source-h5,.day-content .source-h6{font-size:13px}
 .day-content p{margin:0 0 14px;max-width:720px}.day-content p:last-child{margin-bottom:0}
 .day-content ul{margin:0;padding-left:1.25em}.day-content li+li{margin-top:7px}
 .day-content hr{width:36px;height:1px;margin:25px 0;border:0;background:#d3d3d3}
@@ -95,6 +97,23 @@ details>summary::-webkit-details-marker{display:none}
 }
 </style>
 <link rel="stylesheet" href="../assets/site-footer.css">
+<!-- seo:start -->
+<title>Development｜作品づくりの記録とTimeline — some clouds</title>
+<meta name="description" content="some cloudsのアプリや作品づくりの記録。Timelineと開発日記から、小さな作品ができるまでの出来事をたどれます。">
+<link rel="canonical" href="https://sakurak02.github.io/some-clouds/development/">
+<meta property="og:title" content="Development｜作品づくりの記録とTimeline — some clouds">
+<meta property="og:description" content="some cloudsのアプリや作品づくりの記録。Timelineと開発日記から、小さな作品ができるまでの出来事をたどれます。">
+<meta property="og:url" content="https://sakurak02.github.io/some-clouds/development/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="some clouds">
+<meta property="og:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Development｜作品づくりの記録とTimeline — some clouds">
+<meta name="twitter:description" content="some cloudsのアプリや作品づくりの記録。Timelineと開発日記から、小さな作品ができるまでの出来事をたどれます。">
+<meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"WebPage","@id":"https://sakurak02.github.io/some-clouds/development/#webpage","url":"https://sakurak02.github.io/some-clouds/development/","name":"Development｜作品づくりの記録とTimeline — some clouds","description":"some cloudsのアプリや作品づくりの記録。Timelineと開発日記から、小さな作品ができるまでの出来事をたどれます。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}}]}</script>
+<!-- seo:end -->
 </head>
 <body>
 <div class="page">
@@ -115,12 +134,12 @@ details>summary::-webkit-details-marker{display:none}
         <p class="timeline-kuumo-name">こくも</p>
         <p class="timeline-kuumo-description">some clouds からちぎれて生まれた、<br>クーモの仲間。<br>日々の記録や、つくっているものの<br>そばにいます。</p>
       </div>
-      <img class="timeline-kuumo" src="../assets/kuumo/Timeline.png" alt="" aria-hidden="true" draggable="false">
+      <img class="timeline-kuumo" src="../assets/kuumo/Timeline.png" alt="" aria-hidden="true" draggable="false" width="1254" height="1254" decoding="async">
     </div>
     <div class="category-tabs" role="group" aria-label="カテゴリーで絞り込む">
       <button class="category-tab" type="button" data-category-filter="all" aria-pressed="true">すべて</button>
       <button class="category-tab" type="button" data-category-filter="APP" aria-pressed="false">APP</button>
-      <button class="category-tab" type="button" data-category-filter="BOOK" aria-pressed="false">BOOK</button>
+      <button class="category-tab" type="button" data-category-filter="WORK" aria-pressed="false">WORK</button>
     </div>
     <div class="archive timeline-archive">
       <details class="year">
@@ -130,16 +149,144 @@ details>summary::-webkit-details-marker{display:none}
   <summary>10月</summary>
   <div class="days">
     <details class="day" data-categories="APP">
-  <summary><span class="day-heading"><time datetime="2026-10-13">10.13</time><span class="day-categories">APP</span></span></summary>
+  <summary><span class="day-heading"><time datetime="2026-10-26">10.26</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <h2 class="source-h4">こくもログの仕上げと、これからの5年間</h2>
+<p>今日は、こくもログの公開前修正を進めた。</p>
+<p>日付が変わったときに画面を更新する処理、カレンダーの空白部分に余計な数字が表示される問題、長いメモが途中で切れる問題。この3つをCodexで修正し、テストを通してGitHubに保存した。</p>
+<p>その後、MacとiPhoneで動作確認。iPhoneではTailscaleを使って接続し、カレンダーの表示や長文メモ、100匹目のこくもからくもくもが誕生するところまで確認できた。</p>
+<p>無料Web版の公開まで、残るのは100件制限、バックアップ・復元、最終確認など。あと少し。</p>
+<p>そして今日は、これからの制作活動についても考えた。</p>
+<p>iOSアプリを販売することはいったん目標から外し、Webアプリを中心に作品を増やしていくことにした。iosは保守管理が大変そうだから。</p>
+<p>アプリは、まずは「こくもログ」。次に、歩いた時間に応じてこくもが日本や世界を旅する「こくもお散歩旅」。そして「こくも家計簿」。小さく作って公開し、500円程度の買い切り販売にも挑戦したい。</p>
+<p>一方で、Mac miniを使ったiPhoneアプリ開発は、自分用の作品として楽しんでみたい。実際に使って、修正や保守もできるようになったら、その先を考えればいい。</p>
+<p>これから5年間の柱は、Webアプリ制作、数学の勉強と教材作り、そして音楽制作の3つ。</p>
+<p>5年もあれば、技術も環境も変わるだろう。今のうちに作品を形にしておけば、新しい可能性が生まれたときに、それを生かせるかもしれない。</p>
+<p>もちろん、計画どおりに進むとは限らない。途中で何かをやめることもあると思う。そのときは、きっとまた別のことを思いつくのだろう。</p>
+<p>まずは目の前のこくもログを完成させる。</p>
+<p>いまできることを、ひとつずつ。</p>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-25">10.25</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <p>こくもログの公開前安全対策（A-1〜A-4）を修正したあとの実機テストを実施。</p>
+<p>Macでは、既存の301件・302件のテスト記録が保持されていることを確認。新しいテストで100匹目のくもくも誕生と、再読み込み後の記録復元も成功した。</p>
+<p>iPhoneで安全にテストするため、Mac miniとiPhoneにTailscaleを設定。HTTPSのプライベートなテスト環境を構築した。</p>
+<p>iPhone Safariでも100匹目の保存・誕生、Safari再起動後の記録復元に成功。</p>
+<p>さらにSafariの2つのタブで同じ記録を開き、一方のタブで保存したあと、古いタブから保存を試した。競合を検出して保存を中止し、入力内容と先に保存された記録の両方が守られることを確認できた。</p>
+<p>修正後のMac・iPhone実機テストは主要項目で合格。次はBランクの改善と、無料Web版の100匹制限に進む。</p>
+  </div>
+</details>
+<details class="day" data-categories="WORK">
+  <summary><span class="day-heading"><time datetime="2026-10-20">10.20</time><span class="development-categories">WORK</span></span></summary>
+  <div class="day-content">
+    <p><strong>2026.10.20｜高校数学『積分大全』を発売</strong></p>
+<p>AIと一緒に制作した高校数学『積分大全』を、BOOTHで販売開始。</p>
+<p>解法を選ぶためのフローチャートと9マス地図をまとめた解説編（36ページ）、積分ノック300問・詳解つき（184ページ）、そして2冊セットの3商品を公開した。</p>
+<p>商品説明、サンプル画像、誤り報告・ご意見フォームも整備。</p>
+<p>自分がほしかった教材を、ひとつの販売作品として形にすることができた。</p>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-19">10.19</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <p>こくもログのiPhone実機テストを実施。</p>
+<p>100匹目でくもくもが誕生し、記録の閲覧、カレンダー連動、日英切り替え、Safari再起動後の保存・復元まで確認できた。</p>
+<p>テスト中に、LAN接続ではテストデータを作成できない不具合が見つかり、修正した。</p>
+<p>続いてCodexで公開前のコード点検を実施。開発用ボタンの除外、保存失敗時の保護、読み込み失敗時の保護、複数タブによる上書き防止の4件を修正。自動テストに合格し、GitHubへコミット・プッシュした。</p>
+<p>次回はHTTPS環境を準備し、修正後のiPhone実機テストを行う。</p>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-17">10.17</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <ul><li>iPhoneでこくもログの表示とタップ操作を確認。スマートフォンでも正常に操作できることを確認。</li></ul>
+<ul><li>日本語・英語の表示切り替え機能を実装し、各画面の表示を検証。</li></ul>
+<ul><li>待機中のクーモのセリフについても、言語切り替えに対応。</li></ul>
+<ul><li>複数のびんと、空にいる3匹のくもくもの表示を確認。</li></ul>
+<ul><li>英語表示で一部のデータが正しく反映されない問題を確認し、修正後に再検証。</li></ul>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-16">10.16</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <ul><li>開発サーバーを起動し、前日に保存したテスト記録の確認を開始。</li></ul>
+<ul><li>保存済みの301件のテストデータを再開し、4びんめの1/100とこくも1匹が正しく表示されることを確認。</li></ul>
+<ul><li>Chromeを完全に終了・再起動しても、記録が保持されていることを確認。</li></ul>
+<ul><li>これまでの100匹目・101匹目・200匹目・300匹目の誕生テスト、日付変更、重複記録防止、保存テストが完了したことを整理。</li></ul>
+<ul><li>待機中のこくもの表情変化を、本番の日数判定で検証するための開発専用テスト機能を追加。</li></ul>
+<ul><li>既存の301件を保護し、コピーした別のテストデータで表情を確認できるようにした。</li></ul>
+<ul><li>最後の記録日を2027年5月4日として、テスト日付を変更しながら表情を確認。</li></ul>
+<ul><li>1日後：待ち顔になり、「きょうは会えるかな。」と表示されることを確認。</li></ul>
+<ul><li>5日後：静かな顔になり、「ちょっと静かだね。」と表示されることを確認。</li></ul>
+<ul><li>8日後：涙が1粒になり、「どうしてるかな。」の状態を確認。</li></ul>
+<ul><li>10日後：涙が3粒になり、「さびしいな…。」の状態を確認。</li></ul>
+<ul><li>10日ぶりに通常の記録操作を行うと、笑顔で「おかえり！」になることを確認。</li></ul>
+<ul><li>びんの中のこくもは、待機中の表情に関係なく笑顔のままであることを再確認。</li></ul>
+<ul><li>表情テストを終了し、元のテスト記録へ戻る操作を確認。</li></ul>
+<ul><li>日本語版の主要な記録・誕生・保存・表情機能の動作確認がひと区切りついた。</li></ul>
+<h2 class="source-h4">今日の成果</h2>
+<ul><li>ブラウザを再起動しても記録が保持されることを確認できた。</li></ul>
+<ul><li>経過日数によるこくもの表情変化と「おかえり！」の動作確認が完了。</li></ul>
+<ul><li>既存データを保護しながらテストできる環境を整えた。</li></ul>
+<ul><li>次回は日本語・英語の切り替え機能とコード整理に進む。</li></ul>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-15">10.15</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <ul><li>待機中のこくもだけが、記録していない日数に応じて表情を変えるように修正。</li></ul>
+<ul><li>びんの中のこくもは、待機中のこくもの表情に影響されず、笑顔のままであることを確認。</li></ul>
+<ul><li>実際に100日待たなくても、本番と同じ記録操作を試せる開発専用テスト環境を作成。</li></ul>
+<ul><li>99匹のテスト記録を準備し、通常の記録操作で100匹目を追加。</li></ul>
+<ul><li>100匹が集まってくもくもになる誕生アニメーションと、空への自動移動に成功。</li></ul>
+<ul><li>誕生したくもくもの中に100匹のこくもがいることを確認。</li></ul>
+<ul><li>開発サーバーの8000番ポートが使用中で、古いコードが表示される問題に遭遇。サーバーの再起動で解決。</li></ul>
+<ul><li>サーバー再起動後、100匹のテスト記録が表示されなくなる問題が発生。保存データは残っており、テストモードの指定が外れただけと判明。</li></ul>
+<ul><li>保存済みテストの確認・再開機能を追加し、100匹の状態への復帰に成功。</li></ul>
+<ul><li>テスト日付を1日進める機能を追加し、101匹目を通常の記録操作で追加。2びんめが始まることを確認。</li></ul>
+<ul><li>最初のくもくもと、その中の100匹の記録が保持されていることを確認。</li></ul>
+<ul><li>既存の記録を残して199匹まで準備する機能を追加。</li></ul>
+<ul><li>通常の記録操作で200匹目を追加し、2匹目のくもくもが誕生。2匹とも100匹ずつ入っていることを確認。</li></ul>
+<ul><li>くもくもの数に応じた空の配置を改修。10匹までは指定した段構成、11匹以上は基本3列で並ぶ方式にした。</li></ul>
+<ul><li>記録データを変更せず、くもくもを1〜20匹表示できる配置プレビュー機能を追加。</li></ul>
+<ul><li>10匹と20匹の配置を画面で確認し、現在の並び方を採用することに決定。</li></ul>
+<ul><li>既存の200匹を残して299匹まで準備する機能を追加。</li></ul>
+<ul><li>通常の記録操作で300匹目を追加し、3匹目のくもくもが誕生。</li></ul>
+<ul><li>空に3匹のくもくもが並び、それぞれの中に100匹ずつ、合計300件の記録が残っていることを確認。</li></ul>
+<h2 class="source-h4">今日の成果</h2>
+<ul><li>100匹目・101匹目・200匹目・300匹目の節目を、本番と同じ記録操作で検証できた。</li></ul>
+<ul><li>開発用テストデータを通常の記録と分離し、保存・再開できるようになった。</li></ul>
+<ul><li>くもくもが増えていく空の配置を決定した。</li></ul>
+<ul><li>次回は日付と重複記録の最終確認を行い、その後、日本語・英語の切り替え機能に進む。</li></ul>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-14">10.14</time><span class="development-categories">APP</span></span></summary>
+  <div class="day-content">
+    <ul><li>くもくもの中にいる100匹のこくもを、それぞれタップできるようにした。</li></ul>
+<ul><li>こくもをタップすると、その日の記録が表示されるようになった。</li></ul>
+<ul><li>カレンダーを記録初日まで遡れるように改修した。</li></ul>
+<ul><li>年と月を直接選択する方式にし、何年も前の記録にも簡単にアクセスできるようにした。</li></ul>
+<ul><li>カレンダーの日付と、びん・くもくもの中のこくもを連動させた。</li></ul>
+<ul><li>カレンダーから該当するこくものいる場所へ移動し、その子が光ることを確認した。</li></ul>
+<ul><li>Web版は100匹まで、完全版は無制限とし、完成後に公開用を分ける方針を決めた。</li></ul>
+<ul><li>日本語版の機能完成後、日英切り替えを実装する方針を決めた。</li></ul>
+<ul><li>公開前に、本番と同じ記録操作で100匹目・101匹目・200匹目などの節目を検証することにした。</li></ul>
+  </div>
+</details>
+<details class="day" data-categories="APP">
+  <summary><span class="day-heading"><time datetime="2026-10-13">10.13</time><span class="development-categories">APP</span></span></summary>
   <div class="day-content">
     <ul><li>Developmentにカテゴリー機能を追加。Obsidianとの形式の違いでビルドエラー。修正して解決。</li></ul>
 <ul><li>Books、Development、Timelineのフッターが他のページと揃っていなかったため修正を依頼。</li></ul>
 <ul><li>右寄せにはなったものの、トップページとは配置が異なり、再修正することに。</li></ul>
-<ul><li>小さな修正でも思いどおりにいかない。AIへの指示の難しさを実感。でも文句</li></ul>
+<ul><li>小さな修正でも思いどおりにいかない。AIへの指示の難しさを実感。でも文句も言わずに何度でもやってくれて健気。好き♡</li></ul>
   </div>
 </details>
 <details class="day" data-categories="APP">
-  <summary><span class="day-heading"><time datetime="2026-10-10">10.10</time><span class="day-categories">APP</span></span></summary>
+  <summary><span class="day-heading"><time datetime="2026-10-10">10.10</time><span class="development-categories">APP</span></span></summary>
   <div class="day-content">
     <ul><li>Xcode 27.0をインストールし、初期設定を実施。</li></ul>
 <ul><li>iOS 27.0 Simulatorと開発者向けドキュメントのダウンロードを完了。</li></ul>
@@ -149,7 +296,7 @@ details>summary::-webkit-details-marker{display:none}
   </div>
 </details>
 <details class="day" data-categories="APP">
-  <summary><span class="day-heading"><time datetime="2026-10-09">10.09</time><span class="day-categories">APP</span></span></summary>
+  <summary><span class="day-heading"><time datetime="2026-10-09">10.09</time><span class="development-categories">APP</span></span></summary>
   <div class="day-content">
     <ul><li>Mac miniにGitHub Desktopをインストールし、GitHubアカウントにログイン。</li></ul>
 <ul><li>GitHubの6つのリポジトリをMac miniのローカル環境にクローン。</li></ul>
@@ -163,13 +310,13 @@ details>summary::-webkit-details-marker{display:none}
   </div>
 </details>
 <details class="day" data-categories="APP">
-  <summary><span class="day-heading"><time datetime="2026-10-08">10.08</time><span class="day-categories">APP</span></span></summary>
+  <summary><span class="day-heading"><time datetime="2026-10-08">10.08</time><span class="development-categories">APP</span></span></summary>
   <div class="day-content">
     <p>mac miniの設定をした<br>obsidianをダウンロードした<br>winとmacbookと共有したいんだけど<br>なんかややこい<br>クラウドが不安定<br>その他、デスクトップなどの設定をチャッピー先生と格闘する</p>
   </div>
 </details>
 <details class="day" data-categories="APP">
-  <summary><span class="day-heading"><time datetime="2026-10-07">10.07</time><span class="day-categories">APP</span></span></summary>
+  <summary><span class="day-heading"><time datetime="2026-10-07">10.07</time><span class="development-categories">APP</span></span></summary>
   <div class="day-content">
     <p>mac miniをお迎えした<br>LGのディスプレイに接続するところから大苦戦<br>USB-Cのケーブルならなんでもいいと思ってたよ<br>映像用じゃないとダメなのねえ<br>いきなり派手につまづく</p>
   </div>

@@ -12,8 +12,6 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="アプリができるまでの記録。">
-<title>開発日記 — Development — some clouds</title>
 <link rel="icon" href="../../assets/cloud.svg" type="image/svg+xml">
 <style>
 
@@ -72,9 +70,18 @@ details>summary::-webkit-details-marker{display:none}
 .entry{border-top:1px solid #f0f0f0}
 .entry a{display:grid;grid-template-columns:74px minmax(0,1fr);gap:20px;align-items:baseline;padding:14px 2px;color:#222;text-decoration:none}
 .entry time{color:#777;font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.07em}
-.entry span{font-size:13px;line-height:1.75}
-.entry a:hover span{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px}
+.entry-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.entry-heading>span:first-child{font-size:13px}
+.development-categories{color:#999;font-family:"Noto Sans JP",sans-serif;font-size:9px;font-weight:400;letter-spacing:.1em}
+.entry a:hover .entry-heading>span:first-child{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px}
 .status{margin:0;padding:22px 2px 23px;border-top:1px solid #dadada;border-bottom:1px solid #dadada;color:#888;font-size:12px}
+.category-tabs{display:flex;align-items:center;gap:6px;margin-top:66px}
+.category-tab{min-height:30px;padding:4px 11px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#888;font-family:"Noto Sans JP",sans-serif;font-size:10px;letter-spacing:.08em;cursor:pointer}
+.category-tab[aria-pressed="true"]{border-color:#aaa;color:#333}
+.category-tab:hover,.category-tab:focus-visible{border-color:#aaa;color:#333}
+.journal-archive{margin-top:18px}
+.filter-empty{margin:18px 0 0;color:#888;font-size:12px}
+[hidden]{display:none!important}
 @media(max-width:700px){
   .section-name{max-width:calc(100% - 124px)}
   .journal-kuumo{top:5px;right:0;width:112px}
@@ -83,10 +90,29 @@ details>summary::-webkit-details-marker{display:none}
   .status{padding:19px 2px 20px}
   .entry a{display:block;padding:16px 2px}
   .entry time{display:block;margin-bottom:7px;font-size:11px}
-  .entry span{font-size:13px}
+  .category-tabs{margin-top:48px}
+  .category-tab{min-height:36px;padding:6px 13px}
+  .journal-archive{margin-top:16px}
 }
 </style>
 <link rel="stylesheet" href="../../assets/site-footer.css">
+<!-- seo:start -->
+<title>開発日記｜アプリと作品ができるまで — some clouds</title>
+<meta name="description" content="some cloudsのアプリや作品づくりを日付順にまとめた開発日記。制作中の出来事や試行錯誤を記録しています。">
+<link rel="canonical" href="https://sakurak02.github.io/some-clouds/development/journal/">
+<meta property="og:title" content="開発日記｜アプリと作品ができるまで — some clouds">
+<meta property="og:description" content="some cloudsのアプリや作品づくりを日付順にまとめた開発日記。制作中の出来事や試行錯誤を記録しています。">
+<meta property="og:url" content="https://sakurak02.github.io/some-clouds/development/journal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="some clouds">
+<meta property="og:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="開発日記｜アプリと作品ができるまで — some clouds">
+<meta name="twitter:description" content="some cloudsのアプリや作品づくりを日付順にまとめた開発日記。制作中の出来事や試行錯誤を記録しています。">
+<meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/ogp/ogp-top-20261005.png">
+<link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"WebPage","@id":"https://sakurak02.github.io/some-clouds/development/journal/#webpage","url":"https://sakurak02.github.io/some-clouds/development/journal/","name":"開発日記｜アプリと作品ができるまで — some clouds","description":"some cloudsのアプリや作品づくりを日付順にまとめた開発日記。制作中の出来事や試行錯誤を記録しています。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}}]}</script>
+<!-- seo:end -->
 </head>
 <body>
 <div class="page">
@@ -97,22 +123,59 @@ details>summary::-webkit-details-marker{display:none}
   <main class="content">
     <h1>開発日記</h1>
     <p class="section-name">アプリを作ったり、小さな作品を生み出したりしている記録。</p>
-    <img class="journal-kuumo" src="../../assets/kuumo/Fragments.png" alt="" aria-hidden="true" draggable="false">
-    <div class="archive">
+    <img class="journal-kuumo" src="../../assets/kuumo/Fragments.png" alt="" aria-hidden="true" draggable="false" width="1254" height="1254" decoding="async">
+    <div class="category-tabs" role="group" aria-label="カテゴリーで絞り込む">
+      <button class="category-tab" type="button" data-category-filter="all" aria-pressed="true">すべて</button>
+      <button class="category-tab" type="button" data-category-filter="APP" aria-pressed="false">APP</button>
+      <button class="category-tab" type="button" data-category-filter="WORK" aria-pressed="false">WORK</button>
+    </div>
+    <div class="archive journal-archive">
       <details class="year">
   <summary>2026</summary>
   <div class="months">
     <details class="month">
   <summary>10</summary>
   <ol class="entries">
-    <li class="entry"><a href="./2026/d20261008.html"><time datetime="2026-10-08">10.08</time><span>準備中</span></a></li>
+    <li class="entry" data-categories="WORK"><a href="./2026/d20261017.html"><time datetime="2026-10-17">10.17</time><span class="entry-heading"><span>こくもたちのデビュー</span><span class="development-categories">WORK</span></span></a></li>
   </ol>
 </details>
   </div>
 </details>
     </div>
+    <p class="filter-empty" hidden>該当する記事はありません。</p>
   </main>
   <footer class="footer"><span class="footer-tagline">クーモとこくもと、ときどきくもくもここくも</span><div class="footer-credit"><span class="footer-name">sakurak02</span><span class="footer-project">a project by K企画</span></div></footer>
 </div>
+<script>
+const categoryTabs = document.querySelectorAll('[data-category-filter]');
+const journalEntries = document.querySelectorAll('.entry');
+const journalMonths = document.querySelectorAll('.month');
+const journalYears = document.querySelectorAll('.year');
+const filterEmpty = document.querySelector('.filter-empty');
+
+function filterJournal(category) {
+  let visibleEntryCount = 0;
+  journalEntries.forEach(entry => {
+    const categories = entry.dataset.categories.split(' ').filter(Boolean);
+    const visible = category === 'all' || categories.includes(category);
+    entry.hidden = !visible;
+    if (visible) visibleEntryCount += 1;
+  });
+  journalMonths.forEach(month => {
+    month.hidden = !month.querySelector('.entry:not([hidden])');
+  });
+  journalYears.forEach(year => {
+    year.hidden = !year.querySelector('.month:not([hidden])');
+  });
+  categoryTabs.forEach(tab => {
+    tab.setAttribute('aria-pressed', String(tab.dataset.categoryFilter === category));
+  });
+  filterEmpty.hidden = category === 'all' || visibleEntryCount > 0;
+}
+
+categoryTabs.forEach(tab => {
+  tab.addEventListener('click', () => filterJournal(tab.dataset.categoryFilter));
+});
+</script>
 </body>
 </html>
