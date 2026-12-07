@@ -21,20 +21,22 @@ a{color:inherit}
 h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw,40px);font-weight:400;letter-spacing:.03em}
 .section-name{margin:34px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:15px;letter-spacing:.08em;color:#777}
 .apps-kuumo{position:absolute;top:-32px;right:clamp(4px,3vw,28px);display:block;width:144px;max-width:28vw;height:auto;pointer-events:none;user-select:none}
-.apps-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.app-section{margin-top:48px}
+.app-section-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:400;letter-spacing:.03em}
+.apps-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
 .app-entry{display:flex;flex-direction:column;min-width:0;padding:22px 24px 24px;border:1px solid #dadada;border-radius:3px}
 .app-number{margin:0;color:#666;font:13px Georgia,"Times New Roman",serif;letter-spacing:.12em}
-.app-entry h2{margin:0;font-size:19px;font-weight:500;line-height:1.55;letter-spacing:.04em}
+.app-entry h3{margin:0;font-size:19px;font-weight:500;line-height:1.55;letter-spacing:.04em}
 .app-art{display:block;width:min(206px,100%);height:auto;margin:4px auto 14px}
 .app-name-en{display:block;margin:4px 0 0;color:#666;font:13px Georgia,"Times New Roman",serif;letter-spacing:.05em}
 .app-description{margin:12px 0 0;font-size:13px;line-height:1.9}
 .app-card-link{display:block;flex:1;text-decoration:none}
-.app-card-link:hover h2,.app-card-link:focus-visible h2{text-decoration:underline;text-underline-offset:4px}
+.app-card-link:hover h3,.app-card-link:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
 .app-card-cta,.app-link{font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .app-card-cta{display:block;margin-top:16px}
 .app-links{margin:10px 0 0;font-size:12px;line-height:1.8}
 .app-entry--empty{min-height:148px;border-color:#e5e5e5}
-.app-entry--empty h2{margin:auto 0;text-align:center;color:#666;font-size:14px;font-weight:400}
+.app-entry--empty h3{margin:auto 0;text-align:center;color:#666;font-size:14px;font-weight:400}
 .apps-feedback{margin-top:36px;padding-top:26px;border-top:1px solid #dadada;font-size:13px;line-height:1.9}
 .apps-feedback h2{margin:0 0 12px;font-size:18px;font-weight:500;letter-spacing:.04em}
 .apps-feedback p{margin:0 0 12px}
@@ -48,28 +50,29 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
   .content{margin:58px auto 72px}
   .section-name{margin-top:26px}
   .apps-kuumo{position:static;width:92px;max-width:30vw;margin:-4px auto -6px}
-  .apps-list{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px}
+  .app-section{margin-top:32px}
+  .apps-list{grid-template-columns:minmax(0,1fr);gap:18px}
   .app-entry{padding:20px}
 }
 </style>
 <link rel="stylesheet" href="../assets/site-footer.css">
 <link rel="stylesheet" href="../assets/support/ofuse-support.css">
 <!-- seo:start -->
-<title>Apps｜こくものWebアプリ・ゲーム — some clouds</title>
-<meta name="description" content="毎日の積み重ねを小さな雲と残すWebアプリ「こくもログ」。使い方・Webアプリへの入口、感想フォーム、OFUSEの応援窓口をご案内します。">
+<title>Apps &amp; Games｜こくものWebアプリ・ゲーム — some clouds</title>
+<meta name="description" content="小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。">
 <link rel="canonical" href="https://sakurak02.github.io/some-clouds/apps/">
-<meta property="og:title" content="Apps｜こくものWebアプリ・ゲーム — some clouds">
-<meta property="og:description" content="毎日の積み重ねを小さな雲と残すWebアプリ「こくもログ」。使い方・Webアプリへの入口、感想フォーム、OFUSEの応援窓口をご案内します。">
+<meta property="og:title" content="Apps &amp; Games｜こくものWebアプリ・ゲーム — some clouds">
+<meta property="og:description" content="小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。">
 <meta property="og:url" content="https://sakurak02.github.io/some-clouds/apps/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="some clouds">
 <meta property="og:image" content="https://sakurak02.github.io/some-clouds/assets/kuumo/kumomo-apps.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Apps｜こくものWebアプリ・ゲーム — some clouds">
-<meta name="twitter:description" content="毎日の積み重ねを小さな雲と残すWebアプリ「こくもログ」。使い方・Webアプリへの入口、感想フォーム、OFUSEの応援窓口をご案内します。">
+<meta name="twitter:title" content="Apps &amp; Games｜こくものWebアプリ・ゲーム — some clouds">
+<meta name="twitter:description" content="小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。">
 <meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/kuumo/kumomo-apps.png">
 <link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"CollectionPage","@id":"https://sakurak02.github.io/some-clouds/apps/#webpage","url":"https://sakurak02.github.io/some-clouds/apps/","name":"Apps｜こくものWebアプリ・ゲーム — some clouds","description":"毎日の積み重ねを小さな雲と残すWebアプリ「こくもログ」。使い方・Webアプリへの入口、感想フォーム、OFUSEの応援窓口をご案内します。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"こくもログ","url":"https://sakurak02.github.io/some-clouds/apps/kokumo-log/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-log.png"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"CollectionPage","@id":"https://sakurak02.github.io/some-clouds/apps/#webpage","url":"https://sakurak02.github.io/some-clouds/apps/","name":"Apps & Games｜こくものWebアプリ・ゲーム — some clouds","description":"小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"こくもログ","url":"https://sakurak02.github.io/some-clouds/apps/kokumo-log/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-log.png"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -86,15 +89,17 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
     </div>
   </header>
   <main class="content">
-    <h1 id="apps-heading">Apps</h1>
-    <p class="section-name"><span data-language="ja">小さなアプリをつくっています。</span><span data-language="en" hidden>I make little web apps.</span></p>
+    <h1 id="apps-heading">Apps &amp; Games</h1>
+    <p class="section-name"><span data-language="ja">小さなアプリとゲームをつくっています。</span><span data-language="en" hidden>I make little apps and games.</span></p>
     <img class="apps-kuumo" src="../assets/kuumo/kumomo-apps.png" alt="スマートフォンを見ているくもも" data-alt-ja="スマートフォンを見ているくもも" data-alt-en="kumomo looking at a smartphone" draggable="false" width="1254" height="1254" decoding="async">
-    <section class="apps-list" aria-labelledby="apps-heading">
+    <section class="app-section" aria-labelledby="apps-section-heading">
+      <h2 class="app-section-title" id="apps-section-heading">Apps</h2>
+      <div class="apps-list">
       <article class="app-entry">
         <a class="app-card-link" href="./kokumo-log/" aria-labelledby="kokumo-log">
           <p class="app-number">01</p>
           <img class="app-art" src="../assets/apps/kokumo-log.png" alt="" width="1199" height="1312" decoding="async" aria-hidden="true">
-          <h2 id="kokumo-log"><span data-language="ja">こくもログ</span><span data-language="en" hidden>kokumo log</span></h2>
+          <h3 id="kokumo-log"><span data-language="ja">こくもログ</span><span data-language="en" hidden>kokumo log</span></h3>
           <span class="app-name-en" lang="en" data-language="ja">kokumo log</span>
           <p class="app-description"><span data-language="ja">毎日の積み重ねが、ひとつずつ残る。</span><span data-language="en" hidden>Keep a little piece of each day.</span></p>
           <span class="app-card-cta"><span data-language="ja">作品紹介を見る</span><span data-language="en" hidden>View app guide</span> <span aria-hidden="true">→</span></span>
@@ -105,8 +110,18 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
       </article>
       <article class="app-entry app-entry--empty">
         <p class="app-number">02</p>
-        <h2><span data-language="ja">これからの作品</span><span data-language="en" hidden>Future projects</span></h2>
+        <h3><span data-language="ja">これからの作品</span><span data-language="en" hidden>Future projects</span></h3>
       </article>
+      </div>
+    </section>
+    <section class="app-section" aria-labelledby="games-section-heading">
+      <h2 class="app-section-title" id="games-section-heading">Games</h2>
+      <div class="apps-list">
+        <article class="app-entry app-entry--empty">
+          <p class="app-number">01</p>
+          <h3><span data-language="ja">これからの作品</span><span data-language="en" hidden>Future projects</span></h3>
+        </article>
+      </div>
     </section>
     <section class="apps-feedback" aria-labelledby="apps-feedback-heading">
       <h2 id="apps-feedback-heading"><span data-language="ja">感想・お問い合わせ</span><span data-language="en" hidden>Feedback &amp; inquiries</span></h2>
