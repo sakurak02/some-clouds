@@ -25,7 +25,7 @@ const settings = {
  'apps/index.html':['Apps & Games｜こくものWebアプリ・ゲーム — some clouds','小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。'],
  'apps/kokumo-log/index.html':['こくもログ｜毎日の記録を雲とためる無料Webアプリ — some clouds','1日ひとつの記録を瓶のこくもと積み重ねる無料Webアプリ。使い方、ホーム画面への追加、記録の保存とバックアップについて紹介します。'],
  'apps/kokumo-log/backup.html':['こくもログ｜バックアップ・復元の注意事項 — some clouds','こくもログのバックアップファイルをiPhone・iPad・Androidで保存する方法と、復元時の注意事項。大切な記録を引き継ぐ前にご確認ください。'],
- 'characters/index.html':['Meet the Clouds｜クーモとこくもたちの紹介 — some clouds','クーモ、こくも、くもみ、ここくも、くもくも、くろくも、ぶろ。some cloudsに登場する小さな仲間たちの名前や性格をご紹介します。'],
+ 'characters/index.html':['Meet the Clouds｜クーモとこくもたちの紹介 — some clouds','クーモ、こくも、くもみ、ここくも、くもくも、くろくも、ぶろ、ジョリー、カピー。some cloudsに登場する小さな仲間たちの名前や性格をご紹介します。'],
  'kokumo/index.html':['Kokumo｜こくもの漫画とショップ — some clouds','漫画「こくものまいにち」と、こくもたちの商品への入口。こくもの世界を漫画で楽しみ、壁紙セットなどの商品はShopからご覧いただけます。'],
  'shop/index.html':['Shop｜こくもたちの壁紙セット — some clouds','こくもと暮らす壁紙セットを紹介するsome cloudsのショップ。スマートフォン・PC向け、iPhone 17向けの壁紙画像や内容、価格とBOOTHへのリンクを掲載しています。'],
  'books/index.html':['旧Books｜数学教材ショップへのご案内 — some clouds','旧Booksページをご利用の方へ。数学教材は「ひたすら数学」のShopで紹介しています。'],
