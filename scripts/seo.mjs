@@ -22,7 +22,7 @@ export const legacyCanonical = file => file === 'books/index.html' ? 'https://sa
 const settings = {
  'index.html':['some clouds｜数学・電験の学習記録と、こくもたちの作品','数学・電験の学習記録、こくもたちの漫画・キャラクター、Webアプリ・ゲームと壁紙商品。小さな雲たちと過ごす、sakurak02の個人サイトです。'],
  'about/index.html':['About｜このサイトと管理人について — some clouds','64歳から数学を学び直すsakurak02と、雲たちが暮らすsome cloudsについて。学習記録や小さな作品、制作を手伝うAIのぶろを紹介します。'],
- 'apps/index.html':['Apps & Games｜こくものWebアプリ・ゲーム — some clouds','小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」への入口、感想フォーム、OFUSEの応援窓口をご案内します。'],
+ 'apps/index.html':['Apps & Games｜こくものWebアプリ・ゲーム — some clouds','小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」「こくもタイム」への入口、感想フォーム、OFUSEの応援窓口をご案内します。'],
  'apps/kokumo-log/index.html':['こくもログ｜毎日の記録を雲とためる無料Webアプリ — some clouds','1日ひとつの記録を瓶のこくもと積み重ねる無料Webアプリ。使い方、ホーム画面への追加、記録の保存とバックアップについて紹介します。'],
  'apps/kokumo-log/backup.html':['こくもログ｜バックアップ・復元の注意事項 — some clouds','こくもログのバックアップファイルをiPhone・iPad・Androidで保存する方法と、復元時の注意事項。大切な記録を引き継ぐ前にご確認ください。'],
  'characters/index.html':['Meet the Clouds｜クーモとこくもたちの紹介 — some clouds','クーモ、こくも、くもみ、ここくも、くもくも、くろくも、ぶろ、ジョリー、カピー。some cloudsに登場する小さな仲間たちの名前や性格をご紹介します。'],
