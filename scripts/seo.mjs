@@ -24,6 +24,7 @@ const settings = {
  'about/index.html':['About｜このサイトと管理人について — some clouds','64歳から数学を学び直すsakurak02と、雲たちが暮らすsome cloudsについて。学習記録や小さな作品、制作を手伝うAIのぶろを紹介します。'],
  'apps/index.html':['Apps & Games｜こくものWebアプリ・ゲーム — some clouds','小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」「こくもタイム」への入口、感想フォーム、OFUSEの応援窓口をご案内します。'],
  'apps/kokumo-log/index.html':['こくもログ｜毎日の記録を雲とためる無料Webアプリ — some clouds','1日ひとつの記録を瓶のこくもと積み重ねる無料Webアプリ。使い方、ホーム画面への追加、記録の保存とバックアップについて紹介します。'],
+ 'apps/kokumo-time/index.html':['こくもタイム｜毎日のがんばりを記録する無料タイマー — some clouds','5つのカテゴリーで毎日のがんばりを計測し、日・週・月・年の記録を振り返る無料・登録不要のタイマーアプリ。使い方と記録の保存について紹介します。'],
  'apps/kokumo-log/backup.html':['こくもログ｜バックアップ・復元の注意事項 — some clouds','こくもログのバックアップファイルをiPhone・iPad・Androidで保存する方法と、復元時の注意事項。大切な記録を引き継ぐ前にご確認ください。'],
  'characters/index.html':['Meet the Clouds｜クーモとこくもたちの紹介 — some clouds','クーモ、こくも、くもみ、ここくも、くもくも、くろくも、ぶろ、ジョリー、カピー。some cloudsに登場する小さな仲間たちの名前や性格をご紹介します。'],
  'kokumo/index.html':['Kokumo｜こくもの漫画とショップ — some clouds','漫画「こくものまいにち」と、こくもたちの商品への入口。こくもの世界を漫画で楽しみ、壁紙セットなどの商品はShopからご覧いただけます。'],
@@ -122,6 +123,7 @@ function structured(doc, url, title, description, file) {
     {'@type':file==='index.html'?'WebPage':(['apps/index.html','characters/index.html','shop/index.html','kokumo/index.html'].includes(file)?'CollectionPage':'WebPage'),'@id':`${url}#webpage`,url,name:title,description,inLanguage:'ja',isPartOf:{'@id':`${SITE}#website`}}];
   const items=lists(doc,url,file);if(items.length)graph.push({'@type':'ItemList',itemListElement:items});
   if(file==='apps/kokumo-log/index.html')graph.push({'@type':'WebApplication',name:'こくもログ',url:'https://kokumo-log.pages.dev/',applicationCategory:'LifestyleApplication',operatingSystem:'Web browser',isAccessibleForFree:true,description});
+  if(file==='apps/kokumo-time/index.html')graph.push({'@type':'WebApplication',name:'こくもタイム',url:'https://kokumo-time.pages.dev/',applicationCategory:'ProductivityApplication',operatingSystem:'Web browser',isAccessibleForFree:true,description});
   return {'@context':'https://schema.org','@graph':graph};
 }
 function modified(root,file,developmentEntries,readingEntries) {

@@ -27,9 +27,10 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
 .app-entry{display:flex;flex-direction:column;min-width:0;padding:22px 24px 24px;border:1px solid #dadada;border-radius:3px}
 .app-number{margin:0;color:#666;font:13px Georgia,"Times New Roman",serif;letter-spacing:.12em}
 .app-entry h3{margin:0;font-size:19px;font-weight:500;line-height:1.55;letter-spacing:.04em}
-.app-art{display:block;width:min(206px,100%);height:auto;margin:4px auto 14px}
+.app-art-frame{display:flex;align-items:center;justify-content:center;width:min(206px,100%);aspect-ratio:1199/1312;margin:4px auto 14px;background:#fff}
+.app-art{display:block;width:100%;height:100%;object-fit:contain;filter:contrast(1.08)}
 .app-name-en{display:block;margin:4px 0 0;color:#666;font:13px Georgia,"Times New Roman",serif;letter-spacing:.05em}
-.app-description{margin:12px 0 0;font-size:13px;line-height:1.9}
+.app-description{min-height:3.8em;margin:12px 0 0;font-size:13px;line-height:1.9}
 .app-card-link{display:block;flex:1;text-decoration:none}
 .app-card-link:hover h3,.app-card-link:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
 .app-card-cta,.app-link{font-size:12px;text-decoration:underline;text-underline-offset:3px}
@@ -72,7 +73,7 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
 <meta name="twitter:description" content="小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」「こくもタイム」への入口、感想フォーム、OFUSEの応援窓口をご案内します。">
 <meta name="twitter:image" content="https://sakurak02.github.io/some-clouds/assets/kuumo/kumomo-apps.png">
 <link rel="alternate" type="application/rss+xml" title="some clouds 開発日記" href="https://sakurak02.github.io/some-clouds/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"CollectionPage","@id":"https://sakurak02.github.io/some-clouds/apps/#webpage","url":"https://sakurak02.github.io/some-clouds/apps/","name":"Apps & Games｜こくものWebアプリ・ゲーム — some clouds","description":"小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」「こくもタイム」への入口、感想フォーム、OFUSEの応援窓口をご案内します。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"こくもログ","url":"https://sakurak02.github.io/some-clouds/apps/kokumo-log/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-log.png"},{"@type":"ListItem","position":2,"name":"こくもタイム","url":"https://kokumo-time.pages.dev/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-time.png"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurak02.github.io/some-clouds/#website","url":"https://sakurak02.github.io/some-clouds/","name":"some clouds","inLanguage":"ja"},{"@type":"CollectionPage","@id":"https://sakurak02.github.io/some-clouds/apps/#webpage","url":"https://sakurak02.github.io/some-clouds/apps/","name":"Apps & Games｜こくものWebアプリ・ゲーム — some clouds","description":"小さなアプリとゲームをつくっています。AppsとGamesの作品一覧、Webアプリ「こくもログ」「こくもタイム」への入口、感想フォーム、OFUSEの応援窓口をご案内します。","inLanguage":"ja","isPartOf":{"@id":"https://sakurak02.github.io/some-clouds/#website"}},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"こくもログ","url":"https://sakurak02.github.io/some-clouds/apps/kokumo-log/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-log.png"},{"@type":"ListItem","position":2,"name":"こくもタイム","url":"https://sakurak02.github.io/some-clouds/apps/kokumo-time/","image":"https://sakurak02.github.io/some-clouds/assets/apps/kokumo-time.png"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -98,26 +99,28 @@ h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw
       <article class="app-entry">
         <a class="app-card-link" href="./kokumo-log/" aria-labelledby="kokumo-log">
           <p class="app-number">01</p>
-          <img class="app-art" src="../assets/apps/kokumo-log.png" alt="" width="1199" height="1312" decoding="async" aria-hidden="true">
+          <span class="app-art-frame"><img class="app-art" src="../assets/apps/kokumo-log.png" alt="" width="1199" height="1312" decoding="async" aria-hidden="true"></span>
           <h3 id="kokumo-log"><span data-language="ja">こくもログ</span><span data-language="en" hidden>kokumo log</span></h3>
           <span class="app-name-en" lang="en" data-language="ja">kokumo log</span>
           <p class="app-description"><span data-language="ja">毎日の積み重ねが、ひとつずつ残る。</span><span data-language="en" hidden>Keep a little piece of each day.</span></p>
           <span class="app-card-cta"><span data-language="ja">作品紹介を見る</span><span data-language="en" hidden>View app guide</span> <span aria-hidden="true">→</span></span>
         </a>
         <p class="app-links">
-          <a class="app-link" href="https://kokumo-log.pages.dev/"><span data-language="ja">Webアプリを開く</span><span data-language="en" hidden>Open the web app</span></a>
+          <a class="app-link" href="https://kokumo-log.pages.dev/"><span data-language="ja">Webアプリを開く</span><span data-language="en" hidden>Open the web app</span> <span aria-hidden="true">→</span></a>
         </p>
       </article>
       <article class="app-entry">
-        <a class="app-card-link" href="https://kokumo-time.pages.dev/" aria-labelledby="kokumo-time">
+        <a class="app-card-link" href="./kokumo-time/" aria-labelledby="kokumo-time">
           <p class="app-number">02</p>
-          <img class="app-art" src="../assets/apps/kokumo-time.png" alt="時計とこくものアプリアイコン" data-alt-ja="時計とこくものアプリアイコン" data-alt-en="kokumo time app icon featuring kokumo and a clock" width="512" height="512" decoding="async">
+          <span class="app-art-frame"><img class="app-art" src="../assets/apps/kokumo-time.png" alt="時計とこくものアプリアイコン" data-alt-ja="時計とこくものアプリアイコン" data-alt-en="kokumo time app icon featuring kokumo and a clock" width="512" height="512" decoding="async"></span>
           <h3 id="kokumo-time"><span data-language="ja">こくもタイム</span><span data-language="en" hidden>kokumo time</span></h3>
           <span class="app-name-en" lang="en" data-language="ja">kokumo time</span>
-          <p class="app-description"><span data-language="ja">勉強や読書、仕事など、毎日のがんばりを記録するタイマーアプリです。5つのカテゴリーで時間を計測し、日・週・月・年ごとの記録を振り返ることができます。こくもたちと一緒に、自分の時間を積み重ねていきましょう。</span><span data-language="en" hidden>A timer app for keeping track of your everyday efforts, from studying and reading to work. Track your time in five categories and look back on your daily, weekly, monthly, and yearly records. Build up your time, little by little, with kokumo and friends.</span></p>
-          <p class="app-description"><span data-language="ja">無料・登録不要でご利用いただけます。</span><span data-language="en" hidden>Free to use. No registration required.</span></p>
-          <span class="app-card-cta"><span data-language="ja">Webアプリを開く</span><span data-language="en" hidden>Open the web app</span> <span aria-hidden="true">→</span></span>
+          <p class="app-description"><span data-language="ja">毎日のがんばりが、時間になって残る。</span><span data-language="en" hidden>Your everyday efforts, preserved as time.</span></p>
+          <span class="app-card-cta"><span data-language="ja">作品紹介を見る</span><span data-language="en" hidden>View app guide</span> <span aria-hidden="true">→</span></span>
         </a>
+        <p class="app-links">
+          <a class="app-link" href="https://kokumo-time.pages.dev/"><span data-language="ja">Webアプリを開く</span><span data-language="en" hidden>Open the web app</span> <span aria-hidden="true">→</span></a>
+        </p>
       </article>
       </div>
     </section>
